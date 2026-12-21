@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18"><title>{% block title %}OSINT WEB{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body><nav class="nav"><a class="brand" href="/"><span class="brand-mark">O</span> OSINT<span class="muted">WEB</span></a>
+<div class="navlinks"><a href="#tools">Tools</a><a href="#about">About</a><a href="/admin/login">Admin</a></div><button class="menu" onclick="document.body.classList.toggle('nav-open')">☰</button></nav>
+{% with messages = get_flashed_messages() %}{% if messages %}<div class="flash">{{ messages[0] }}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}
+<footer><span>OSINT WEB</span><span>Privacy-first public verification tools</span><span><a href="/health">System status</a></span></footer>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script></body></html>

@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}OSINT WEB — Public Verification Platform{% endblock %}
+{% block content %}
+<main><section class="hero"><div class="eyebrow"><i></i> PUBLIC VERIFICATION PLATFORM</div>
+<h1>Research smarter.<br><span>Verify with confidence.</span></h1>
+<p class="lead">A clean workspace for legitimate public-data verification. No visitor account, login or registration required.</p>
+<div class="hero-actions"><a class="btn primary" href="#tools">Explore tools <b>↗</b></a><a class="btn ghost" href="#about">Learn about the platform</a></div>
+<div class="hero-meta"><span>✓ No visitor registration</span><span>✓ Mobile-ready</span><span>✓ Privacy-conscious</span></div>
+</section>
+<section class="section" id="tools"><div class="section-head"><div><div class="eyebrow">AVAILABLE TOOL</div><h2>Verification tools</h2></div><span class="status"><i></i> Service interface online</span></div>
+<div class="tool-grid"><article class="tool-card"><div class="tool-icon">IF</div><div class="tool-tag">BANKING · PUBLIC DATA</div><h3>IFSC Branch Lookup</h3><p>Verify publicly available bank branch details using an 11-character IFSC code.</p>
+<form id="ifsc-form"><label for="ifsc">IFSC code</label><div class="input-row"><input id="ifsc" maxlength="11" placeholder="e.g. SBIN0000001" autocomplete="off" required><button class="btn primary" type="submit">Verify <span>→</span></button></div></form>
+<div id="result" class="result hidden" aria-live="polite"></div></article>
+<article class="tool-card muted-card"><div class="tool-icon">API</div><div class="tool-tag">PLATFORM</div><h3>More tools</h3><p>Additional tools can be added after their data sources and lawful use cases are reviewed.</p><div class="coming">UNDER REVIEW</div></article></div>
+</section>
+<section class="section about" id="about"><div class="eyebrow">BUILT AROUND RESPONSIBLE USE</div><h2>Useful information.<br><span>Without exposing people.</span></h2><p>This platform focuses on legitimate public information and authorized verification. It does not provide private-person lookup, identity discovery, doxxing or unauthorized personal-data searches.</p>
+<div class="feature-row"><div><b>01</b><h3>Public access</h3><p>Open the website and use available tools directly.</p></div><div><b>02</b><h3>Minimal data</h3><p>Search inputs are processed for the requested verification and are not displayed in a public history.</p></div><div><b>03</b><h3>Protected admin</h3><p>Administrative access is separate from the public visitor experience.</p></div></div></section></main>
+{% endblock %}

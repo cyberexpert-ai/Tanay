@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Admin — OSINT WEB{% endblock %}{% block content %}
+<main class="admin-wrap"><section class="admin-card wide"><div class="section-head"><div><div class="eyebrow">CONTROL PANEL</div><h1>Website administration</h1></div><form method="post" action="/admin/logout"><button class="btn ghost">Sign out</button></form></div>
+<p class="lead small">The public website is active. This starter admin panel intentionally does not expose visitor search history or personal data.</p>
+<div class="admin-stats"><div><small>PUBLIC TOOLS</small><strong>1</strong><span>IFSC verification</span></div><div><small>VISITOR ACCOUNTS</small><strong>0</strong><span>Login not required</span></div><div><small>ADMIN ACCESS</small><strong>On</strong><span>Protected route</span></div></div>
+<h3>Deployment configuration</h3><p class="muted-text">Manage environment variables in your hosting provider. Never store API secrets in frontend files or commit the .env file.</p></section></main>{% endblock %}

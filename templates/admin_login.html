@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Admin Login — OSINT WEB{% endblock %}{% block content %}
+<main class="admin-wrap"><section class="admin-card"><div class="eyebrow">RESTRICTED AREA</div><h1>Administrator access</h1><p class="lead small">This sign-in is only for authorized website administrators. Visitors do not need an account.</p>
+<form method="post" action="/admin/login"><label>Username</label><input name="username" required autocomplete="username"><label>Password</label><input type="password" name="password" required autocomplete="current-password"><button class="btn primary full">Sign in securely</button></form><a class="back" href="/">← Back to website</a></section></main>{% endblock %}
