@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanay Number Lookup</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080d18;
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+}
+.container{
+ width:100%;
+ max-width:460px;
+ background:#111827;
+ border:1px solid #26364d;
+ border-radius:18px;
+ padding:25px;
+}
+.logo{text-align:center;font-size:35px}
+h2{text-align:center;margin:12px 0}
+.creator{text-align:center;color:#38bdf8;font-size:13px}
+.subtitle{text-align:center;color:#94a3b8;font-size:13px}
+input{
+ width:100%;
+ padding:15px;
+ margin-top:15px;
+ background:#080d18;
+ border:1px solid #334155;
+ border-radius:10px;
+ color:white;
+ font-size:16px;
+ outline:none;
+}
+button{
+ width:100%;
+ padding:14px;
+ margin-top:15px;
+ background:#2563eb;
+ color:white;
+ border:0;
+ border-radius:10px;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:disabled{opacity:.5}
+.result{
+ margin-top:20px;
+ padding:15px;
+ background:#080d18;
+ border:1px solid #26364d;
+ border-radius:12px;
+ min-height:100px;
+}
+.result h3{font-size:14px;color:#38bdf8}
+pre{
+ white-space:pre-wrap;
+ word-break:break-word;
+ color:#86efac;
+ font-size:13px;
+ line-height:1.6;
+}
+.special{
+ text-align:center;
+ padding:18px 5px;
+ color:#facc15;
+ font-size:19px;
+ font-weight:bold;
+ line-height:1.6;
+}
+.footer{
+ text-align:center;
+ color:#64748b;
+ font-size:12px;
+ margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="logo">🔎</div>
+<h2>Tanay Number Lookup</h2>
+<div class="creator">Developed by Tanay ❤️</div>
+<p class="subtitle">Indian Mobile Number Search</p>
+
+<input
+ id="number"
+ type="tel"
+ maxlength="10"
+ placeholder="Enter 10 digit mobile number"
+>
+
+<button id="searchBtn" onclick="lookup()">SEARCH NUMBER</button>
+
+<div class="result">
+<h3>Search Results</h3>
+<div id="output">Waiting for number...</div>
+</div>
+
+<div class="footer">© 2026 Tanay | All Rights Reserved</div>
+
+</div>
+
+<script>
+const API_KEY="unlimited";
+const API_URL="https://bronx-ultra-king.duckdns.org/api/custom/num-v2";
+
+
+async function lookup(){
+
+ const number = document.getElementById("number").value.trim();
+ const output = document.getElementById("output");
+ const btn = document.getElementById("searchBtn");
+
+ if(!/^[6-9][0-9]{9}$/.test(number)){
+   output.textContent = "Please enter a valid Indian mobile number.";
+   return;
+ }
+
+ // Special number: No API request
+ if(number === "9907154040"){
+   output.innerHTML = `
+     <div class="special">
+       😎 তুই আমার নম্বরে enter করলি!<br>
+       তুই জানিস আমি কে? 🔥<br>
+       আমি একজন Hacker! 🧑‍💻<br><br>
+       💻 এই Website টা আমিই বানিয়েছি।<br>
+       আর তুই আমার Website-এ আমার Number Search করছিস! 😈<br><br>
+       📱 এবার নিজের Number টাও Search করে দেখ।<br>
+       👀 একদম Last পর্যন্ত Scroll কর।<br>
+       সেখানে একটা Document Number পাবি।<br>
+       🔍 ওই CSV Number টা নিজের Document Number-এর সঙ্গে মিলিয়ে নে।<br><br>
+       😎 Don't Mess With The Developer!<br>
+       — TANAY ❤️
+</div>
+   `;
+   return;
+ }
+
+ // Other numbers: Call API
+ btn.disabled = true;
+ btn.textContent = "SEARCHING...";
+ output.textContent = "Connecting to API...";
+
+ try{
+
+   const url = API_URL +
+     "?key=" + encodeURIComponent(API_KEY) +
+     "&num=" + encodeURIComponent(number);
+
+   const response = await fetch(url);
+   const result = await response.text();
+
+   if(!response.ok){
+     throw new Error("HTTP Error: " + response.status);
+   }
+
+   try{
+     output.textContent = JSON.stringify(
+       JSON.parse(result),null,2
+     );
+   }catch{
+     output.textContent = result;
+   }
+
+ }catch(error){
+   output.textContent = "Request Failed: " + error.message +
+     "\nCheck API URL, API Key, CORS or Internet.";
+ }finally{
+   btn.disabled = false;
+   btn.textContent = "SEARCH NUMBER";
+ }
+}
+</script>
+</body>
+</html>
